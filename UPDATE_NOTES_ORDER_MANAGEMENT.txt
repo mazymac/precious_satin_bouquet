@@ -1,0 +1,61 @@
+PRECIOUS SATIN BOUQUET — ORDER MANAGEMENT UPDATE
+================================================
+
+Package type: SAFE OVERLAY UPDATE (not a full-site replacement)
+Base: supplied precious_satin_bouquet(6).zip source archive
+Database migrations: NONE
+Files changed:
+  admin/orders.php       Replaced with paginated order register
+  admin/dashboard.php   Recent orders limit changed from 6 to 10
+
+WHAT THIS UPDATE IMPLEMENTS
+---------------------------
+1. Admin dashboard recent orders: latest 10, newest first, stable order-id tie-break.
+2. Admin Orders page: table/list layout, 10 records per page.
+3. Search across order number, customer full name, and customer email.
+4. Filters for current order status, payment method, payment status, and date range.
+5. Pagination preserves current search and filters.
+6. Order details expand inline for a selected order, showing customer, items, delivery address,
+   notes, payment method/status, and GCash reference where present.
+7. Existing server-side order actions are reused for the current fulfillment workflow and
+   GCash/COD payment status actions. No new workflow status values are introduced.
+8. Uses existing database tables and fields; no schema changes are applied.
+
+INSTALL
+-------
+1. Keep the database and project backups you already created unchanged.
+2. Stop editing the live project while extracting this update.
+3. Extract this ZIP directly INTO:
+      C:\xampp\htdocs\precious_satin_bouquet
+   Allow Windows to overwrite the two matching files.
+   IMPORTANT: Do NOT extract into C:\xampp\htdocs itself (that would create a nested folder).
+4. Start Apache/MySQL in XAMPP if they are not already running.
+5. Open:
+      http://localhost/precious_satin_bouquet/admin/orders.php
+6. Test search and filters first. Then test order actions using a test order only.
+
+ROLLBACK
+-------
+The project backup made earlier contains the previous versions. To roll back, restore:
+  admin\orders.php
+  admin\dashboard.php
+from:
+  C:\PSB_Backups\pre_master_implementation_20261128\precious_satin_bouquet\
+Do not restore or import the SQL backup for this UI-only update.
+
+IMPORTANT SCOPE / NOT YET IMPLEMENTED
+-------------------------------------
+This is the first testable implementation increment, not the entire master implementation.
+It does NOT yet implement the full payment-proof removal across customer checkout and all
+legacy admin pages, the complete receipt/cancellation review-modal workflows, customer/admin/
+owner OTP recovery redesign, audit-history tables, or database schema migrations.
+Historical proof files and records are untouched. Existing legacy files remain in place.
+Do not consider those requirements satisfied until their separate implementation and tests
+are completed.
+
+TESTING PERFORMED
+-----------------
+- PHP syntax check passed for admin/orders.php.
+- PHP syntax check passed for admin/dashboard.php.
+- Archive integrity check performed after packaging.
+- Live XAMPP/browser/database integration has NOT been tested from this environment.

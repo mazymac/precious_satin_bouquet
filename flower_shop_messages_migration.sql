@@ -1,0 +1,3 @@
+-- Deprecated migration file.
+-- The deploy-ready schema is consolidated in database.sql.
+-- Import database.sql for a new installation. Do not import this file separately.
